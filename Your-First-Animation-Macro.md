@@ -78,4 +78,37 @@ With those two files, we are almost ready to go. Open the Journals tab and make 
 </code></p>
 ```
 
-Before hitting save, copypasta your entire `MyAnimationConfig.json` file into that beautiful empty line. The text in the journal overlay `should look all codey and stuff like this` and then you should be good to go with closing the overlay. Next, go ahead
+Before hitting save, copypasta your entire `MyAnimationConfig.json` file contents into that beautiful empty line. The text in the journal overlay `should look all codey and stuff like this` and then you should be good to go with closing the overlay. Next, go ahead and copy the contents of `MyFirstMacro.js` and open a new macro. You'll want to make sure the `type` is set to `script` with the dropdown. Then paste that bad boy in there and pan to a camera view with (500, 500) in view, i.e. the top left area of your map. For best results, drop a token in the area and have it selected. Be sure you are logged in as a user with GM permissions (our current setup requires this but we will talk through player macros in a later chapter). Now click the macro you just created. You should see pulsing waves of blue light and hear the sound of a loud drum beat for about five seconds, as we set `timerDuration` to 5000 milliseconds.
+
+Next, create another file, `MySecondMacro.js` with the following, and put it in another macro:
+```
+Hooks.call('animateAoe', 'Drums', {
+lights: [{
+	x: 1500,
+	tintColor: '#FF5733'
+}],
+sounds: [{}]
+});
+```
+With your token selected, feel free to give them both a click. You now have a drum battle of red vs blue! The `x` and `tintColor` we set on this macro override the base settings we established in our JSON. In fact, we could have overridden every value set in the JSON if we wanted to. This is helpful for when a player has a metamagic feat that widens the radius of a spell, or if when the evil villain casts a healing spell you want it to be a spooky sound with shadowy purple rather than soothing green. The sky's really the limit, not just because you can adjust these settings on the fly, but also because there's no reason a macro should have to do only one thing. Let's make another file and macro, `MyThirdAndFourthMacro.js`, with the following and put it in a third macro. Don't forget to set the type to `scrypt`!
+```
+Hooks.call('animateAoe', 'Drums', {
+lights: [{
+	y: 1500,
+	tintColor: '#FFFF33'
+}],
+sounds: [{}]
+});
+Hooks.call('animateAoe', 'Drums', {
+lights: [{
+	x: 1500,
+	y: 1500,
+	tintColor: '#36FF33'
+}],
+sounds: [{}]
+});
+```
+
+Click all the macros once and enjoy! At this point, we might be mesmerized by the colorful waves but the sound is getting a bit annoying. Go ahead and open `MyAnimationConfig.json` and change the value for `timerDuration` from `5000` to `10000` and the volume from `0.5` to `0.3`. Copypasta that whole thing into the middle of that journal entry like before (replacing the original JSON object) and save it. Click all of the macros again and you'll see they all have adjusted volumes and durations accordingly. This is why we bother with a manifest. Our macros will eventually be doing all sorts of stuff in addition to animations, so we are better off reusing as much of the animation manifest as possible and overriding it only with what we need to for a given character / scenario. Feel free to tinker around with your new macros and the config JSON. You can use a [color picker](https://htmlcolorcodes.com/color-picker/) to find valid hex codes to plug in as strings for tintColor. Remember, the macros use *JavaScript*, so your strings can use `''` single quotes and your variable names don't need any quotes around them. However, in JSON, all keys (variable names) need to be wrapped in `""` double quotes and strings should be as well. Double quotes work in JavaScript as well, but it is typically convention to use single quotes in js and you'll be seeing that throughout these tutorials.
+
+If you feel particularly brave, add another object to the `lights` array in the manifest (and in the macros accordingly). Pick a different light animation and play around with layering lights to produce all sorts of cool effects. Once you get comfy doing that, come along to the next chapter where we will be making our macros more dynamic!
