@@ -51,4 +51,51 @@ The `()=> {}` thing is called an [arrow function](https://www.w3schools.com/js/j
 - [reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) takes a function and a potential starting value and collapses the whole array into one single value or object using the function provided. In the soup example, this is turning on a slow cooker and tossing in all the ingredients one at a time. `['prepared chicken', 'prepared mushrooms', 'prepared garlic', 'prepared concentrated broth']` and `slowCooker` becomes `deliciousSoupForEverybody`!
 </details>
 
+
+Next, let's wrap the compendium macro in an anonymous async IIFE and make a few empty lines since the rest of our work is going to be in there. It should look something like this:
+
+```
+// Color Spray Spell Macro
+
+const CASTER_ID = '12bucklemyshoe'; // Don't use these values. Use the ones you found earlier 
+
+const SLOT = 1;
+
+const SPELL_ID = 'hdvOUt1mDuJSq7Rm';
+
+const SPELL_LIST_ID = 'lol8675309';
+
+const CASTER_NAME = 'Merlin';
+
+const getTokenByName = (tokenName) => {
+	return canvas.scene.data.tokens.filter((token) => {
+		return token.name === tokenName;
+	})[0];
+};
+
+const casterToken = getTokenByName(CASTER_NAME);
+
+(async () => {
+  game.pf2e.rollItemMacro(SPELL_ID);
+  // everything else will be going here
+
+
+})()
+```
+
+<details>
+<summary><b>IIFE, Anonymous Functions, Asynchronous Functions</b></summary>
+
+An [IIFE](https://flaviocopes.com/javascript-iife/#:~:text=An%20Immediately%2Dinvoked%20Function%20Expression%20(IIFE%20for%20friends)%20is,way%20to%20isolate%20variables%20declarations.) (pronounced "iffy") is an Immediately Invoked Function Expression. Sometimes you want to use a function as soon as you define it, so you wrap the definition with `()` to establish it as an expression and follow it with `()` (along with any arguments in the parentheses) to invoke the function within the expression.
+
+```
+(function callMeRightNow(){
+  console.log('OKAY IM CALLING YOU!')
+})()
+```
+
+You also might notice we didn't bother giving a name to this function. We simply don't need one because this body of code is only ever meant to be run once whenever the macro is clicked. We did the same thing with the function we passed to `filter` above. The filter function is going to do what it needs with each token, but it doesn't really need the ability to call it again later or anything. Since it has no name, this is an _anonymous_ function.
+
+Finally, we have the `async` keyword, standing for [asynchronous](https://javascript.info/async-await). Foundry manages a lot of stuff, and some things take longer than others. The keywords `async` and `await` allow us to better manage our resources, keeping things running while waiting on certain important processes to finish. By declaring a function as `async` we are saying that it will allow us to use the `await` keyword to wait for certain actions to be resolved before moving forward with our code. Any function from the Foundry API that is `async` is likely going to require that we `await` its resolution. Great examples of this can be found any function that creates or deletes a `MeasuredTemplate`, `AmbientLight`, or `AmbientSound`, which we will be doing a lot!
+</details>
 `//TODO: Come back to this and actually get somewhere`
