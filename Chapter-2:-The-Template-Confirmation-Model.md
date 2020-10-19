@@ -168,6 +168,34 @@ We talked about `Hooks` before. `Hooks.call(nameSpace, optionalArgument1, option
 
 You should be careful with your namespacing. Our `'spellcast'` namespace is pretty generic, and at risk of colliding with other modules' hooks and such. A safer practice would be to use a namespace like `'myAwesomeStuff.spellcast'` because you know that no other module is going to be listening for something like that or calling something like that. To avoid issues coming from multiple players using these macros, you might consider namespacing things further like `'myAwesomeStuff.merlin.spellcast'`.
 
+Now create two more script macros, `Cast` and `Cancel`:
 
+```
+// Cast Macro
+const controlName = 'token';
+ui.controls.activeControl = controlName;
+const control = ui.controls.controls.find(c => c.name === controlName);
+if ( control && control.layer ) canvas.getLayer(control.layer).activate();
+
+Hooks.call('spellcast', {successful: true});
+```
+
+```
+// Cancel Macro
+const controlName = 'token';
+ui.controls.activeControl = controlName;
+const control = ui.controls.controls.find(c => c.name === controlName);
+if ( control && control.layer ) canvas.getLayer(control.layer).activate();
+
+Hooks.call('spellcast', {successful: false});
+```
+
+You'll notice that they are almost exactly the same. They both return us to the `'token'` view on the canvas, and they both call an event. Whether we want to commit to casting the spell or not, we want to delete the template(s) we created with the spell macro. The code for that deletion is already in the macro's hook, so give it a try.
+
+<details>
+<summary><b>Boilerplate Code, Refactoring</b></summary>
+
+We just made two macros using the same 4 lines of code, and only one value different in the fifth line. Chunks of code that you find yourself copypastaing to multiple places with pretty much no difference are referred to as [Boilerplate Code](https://en.wikipedia.org/wiki/Boilerplate_code). Sometimes there is nothing wrong with boilerplate code, but programmers by nature tend to prefer automating things that they do all the time. That way, even if you still have to copypasta something, at least it's only a line or two. The act of making significant changes to code without a net change in functionality or behavior is called [Refactoring](https://refactoring.com/). A refactor can be anything from a change in variable names to a systemic overhaul of how everything works under the hood. If `AnimatedAoe` provided a function to handle these first four steps, you could replace all instances of this boilerplate code with something like `game.animatedAoe.viewTokenLayer()` and that would be a solid refactor. As I continue to use this module and develop my own personal macros, I'll likely find the need for functions like this make them available for users to refactor their code with.
+</details>
 
 `//TODO: Come back to this and actually get somewhere`
