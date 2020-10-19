@@ -1,7 +1,7 @@
 My original purpose for developing this module wasn't for fancy animations, but to solve a real TTRPG problem. Not every party member is going to be a rules lawyer with a photographic memory and a knack for quickly setting up / tearing down templates in foundry. Having spell macros from compendiums is great, but I wanted to boost those macros with easy template placement and some other quality of life enhancements. For this chapter, you'll want to have an actor token with a character sheet and spells from a compendium. Thus far I've only done things with Pathfinder 2e, and I can't guarantee some of the specifics will work exactly the same. If experimenting in a test world anyway, you might as well use PF2e as well until you feel comfy figuring things out in another system.
 
 <details>
-<summary><b>Using the Developer Tools and Consoles</b></summary>
+<summary><b>Using the Developer Tools and Console</b></summary>
 
 If you are pretty new to JS, this chapter might get a little hairy. But just take a deep breath, back up your world, and everything will be fine.
 
