@@ -98,4 +98,51 @@ You also might notice we didn't bother giving a name to this function. We simply
 
 Finally, we have the `async` keyword, standing for [asynchronous](https://javascript.info/async-await). Foundry manages a lot of stuff, and some things take longer than others. The keywords `async` and `await` allow us to better manage our resources, keeping things running while waiting on certain important processes to finish. By declaring a function as `async` we are saying that it will allow us to use the `await` keyword to wait for certain actions to be resolved before moving forward with our code. Any function from the Foundry API that is `async` is likely going to require that we `await` its resolution. Great examples of this can be found any function that creates or deletes a `MeasuredTemplate`, `AmbientLight`, or `AmbientSound`, which we will be doing a lot!
 </details>
+
+Add the following code:
+```
+const areaOfEffect = await MeasuredTemplate.create({
+  t: "cone",
+  user: game.user._id,
+  x: casterToken.x,
+  y: casterToken.y,
+  direction: 45,
+  angle: 90,
+  distance: 15,
+  borderColor: "#09e7eb",
+  fillColor: "#c803ff",
+  texture: ""
+});
+
+const controlName = 'measure';
+ui.controls.activeControl = controlName;
+const control = ui.controls.controls.find(c => c.name === controlName);
+if ( control && control.layer ) {
+  canvas.getLayer(control.layer).activate();
+}
+ui.notifications.info(`Drag the Icon to a corner of your token, then SHIFT + Scroll while hovered to rotate. Click Cancel or Cast when ready`);
+```
+
+This creates a template at the caster's coordinates, and switches the user to the measurement view so they can immediately start moving or rotating the template. We've also outputted a handy notification to let the player know how to use this. Only the player will get this notification.
+
+<details>
+<summary><b>Await, If, Truthy/Falsy, avoiding bugs</b></summary>
+
+This is a great example of using `await` for an `async` function. We don't want to switch to the control layer until the `MeasuredTemplate` is finished being added to the `Canvas`, and assigning it to a constant gives us a way to use its data later. You might also notice the `if` statement. `if` is a crucial tool for adding conditional logic to your code. If the expression within it evaluates to a "truthy" value, block of code executes. If it evaluates to a "falsy" value, then the block doesn't execute. Any boolean `true` will be truthy and any boolean `false` will be falsey, but any other type can also evaluate to a [truthy/falsy](https://www.sitepoint.com/javascript-truthy-falsy/) value. `null` or `undefined` objects, for example, are falsy. The `&&` [AND](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) operator checks for both things on either side being truthy, returning the last value if everything is truthy or the first falsy value. The `||` [OR](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR) operator checks for at least one truthy value, returning either the first truthy value it finds or returning the last value. This `or` is not exclusive. You might be checking for whether it's dark outside by whether it is `(nightTime || veryStormy)`. If it is night time, it's going to be dark regardless of the weather, and if it is very stormy it's going to be dark regardless of the time of day. If both are true, it's still dark!
+
+It is worth noting that when using `if` you can do things a number of ways.
+```
+if(true) console.log('Inline if! I got places to be!');
+if(true)
+  console.log('I like to deep fry frozen turkeys while shirtless! I also spent my entire 401k on lottery tickets!');
+if(true) {
+  console.log('I like to use my turn signal, and I get my car inspected without waiting for it to expire');
+}
+```
+
+All are valid, but please get into the habit of always doing the third option. `if` doesn't require `{}` wrapping the code if it is one line, but humans are quite prone to error and there is a solid chance you or someone else will want to update your code to do more when that condition is met. The moment you leave an unwrapped `if` line laying around you are signing yourself over to have a big headache sometime in the future. The more you do it, the more bad stuff will happen. If for whatever reason you MUST do it inline or just feel like it to save space, do yourself a favor and wrap it inline, like this.
+`if(true) { console.log('I might be in a hurry, but safety comes first.') }`
+
+</details>
+
 `//TODO: Come back to this and actually get somewhere`
