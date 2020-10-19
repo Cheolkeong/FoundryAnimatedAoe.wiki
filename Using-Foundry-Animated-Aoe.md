@@ -2,10 +2,11 @@ Hello there! Thank you for giving this module a shot, and my apologies in advanc
 
 Table of Contents / Wishlist:
 
-- Your First Animation
-- Static Config vs Dynamic Config
-- The Template Confirmation Model
-- Socket to Me (Macros for non-GM players)
-- Doing More With Flags
-- Complex Animations
+- Chapter 1: Your First Animation
+- Interlogue 1: Static Config vs Dynamic Config
+- Chapter 2: The Template Confirmation Model
+- Interlogue 2: Socket to Me (Macros for non-GM players)
+- Chapter 3: Doing More With Flags
+- Interlogue 3: Macro Marker
+- Chapter 4: Complex Animations
 
