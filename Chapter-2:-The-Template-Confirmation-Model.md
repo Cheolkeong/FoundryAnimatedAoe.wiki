@@ -198,4 +198,116 @@ You'll notice that they are almost exactly the same. They both return us to the 
 We just made two macros using the same 4 lines of code, and only one value different in the fifth line. Chunks of code that you find yourself copypastaing to multiple places with pretty much no difference are referred to as [Boilerplate Code](https://en.wikipedia.org/wiki/Boilerplate_code). Sometimes there is nothing wrong with boilerplate code, but programmers by nature tend to prefer automating things that they do all the time. That way, even if you still have to copypasta something, at least it's only a line or two. The act of making significant changes to code without a net change in functionality or behavior is called [Refactoring](https://refactoring.com/). A refactor can be anything from a change in variable names to a systemic overhaul of how everything works under the hood. If `AnimatedAoe` provided a function to handle these first four steps, you could replace all instances of this boilerplate code with something like `game.animatedAoe.viewTokenLayer()` and that would be a solid refactor. As I continue to use this module and develop my own personal macros, I'll likely find the need for functions like this make them available for users to refactor their code with.
 </details>
 
-`//TODO: Come back to this and actually get somewhere`
+Now all that you need to do to make this thing complete is call an animation hook when you successfully cast the spell. I'll get it started for you, with 3 light objects because it's Color Spray and it deserves lots of flashing lights. You'll be on your own for setting up your JSON file and adding any sounds. The macro should look something like this.
+
+```
+
+// Color Spray Spell Macro
+
+const CASTER_ID = '12bucklemyshoe'; // Don't use these values. Use the ones you found earlier 
+
+const SLOT = 1;
+
+const SPELL_ID = 'hdvOUt1mDuJSq7Rm';
+
+const SPELL_LIST_ID = 'lol8675309';
+
+const CASTER_NAME = 'Merlin';
+
+const getTokenByName = (tokenName) => {
+	return canvas.scene.data.tokens.filter((token) => {
+		return token.name === tokenName;
+	})[0];
+};
+
+const casterToken = getTokenByName(CASTER_NAME);
+
+const areaOfEffect = await MeasuredTemplate.create({
+  t: "cone",
+  user: game.user._id,
+  x: casterToken.x,
+  y: casterToken.y,
+  direction: 45,
+  angle: 90,
+  distance: 15,
+  borderColor: "#09e7eb",
+  fillColor: "#c803ff",
+  texture: ""
+});
+
+const controlName = 'measure';
+ui.controls.activeControl = controlName;
+const control = ui.controls.controls.find(c => c.name === controlName);
+if ( control && control.layer ) {
+  canvas.getLayer(control.layer).activate();
+}
+ui.notifications.info(`Drag the Icon to a corner of your token, then SHIFT + Scroll while hovered to rotate. Click Cancel or Cast when ready`);
+
+(async () => {
+  game.pf2e.rollItemMacro(SPELL_ID);
+  window.Hooks.once('spellcast', async ({successful}) => {
+    if(successful) {
+      const stateAnimation = {
+	lights: [
+	{
+	  x: areaOfEffect.data.x,
+	  y: areaOfEffect.data.y,
+	  rotation: (areaOfEffect.data.direction + 270) % 360
+	},
+	{
+	  x: areaOfEffect.data.x,
+	  y: areaOfEffect.data.y,
+	  rotation: (areaOfEffect.data.direction + 270) % 360
+	},
+	{
+	  x: areaOfEffect.data.x,
+	  y: areaOfEffect.data.y,
+	  rotation: (areaOfEffect.data.direction + 270) % 360
+	}],
+	sounds: [{}]
+      };
+      // Hooks.call() <- review Chapter 1 to figure out what to put here. Hint: it should be three things, and one of them is stateAnimation! 
+    }
+  
+    let wasDeleted = await areaOfEffect.delete();
+  });
+
+
+})()
+
+```
+
+<details>
+<summary><b>Review, Destructuring, Modulo, Teaser</b></summary>
+You did it! Your first animation! And you did it by using a lot of different things from JS! You used conditionals, asynchronous functions, null checking, events, and constants. The angle should have been set to 90 for three light objects in your config, and that's also where you could have customized their animations, colors, etc to create a unique layered effect. If you enjoy this concept, I would highly recommend finding a module with more sound assets to pull from or purchase a library of sound assets from somewhere like soniss.com. I've been using [this one](https://sonniss.com/sound-effects/sorcery-magic-sound-effects-library/) but it is a bit pricey. In any case, remember that if you are using a server like Forge you'll want to set `"useRootPath": true` on sound objects using assets with url paths, and adjust the path accordingly.
+
+Now before you move on, it's worth taking a moment to consider learning about [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment). We used up a lot of lines doing the same thing over and over in my sample light config. Before declaring the `stateAnimation` variable, add the following lines of code:
+
+```
+let {x, y, direction} = areaOfEffect.data;
+let rotation = (direction + 270) % 360;
+```
+
+This has the effect of reading `areaOfEffect.data` and seeing if it has any values for something called x, y, direction, then assigning any values found to new variables, `x y direction`.
+
+You can now replace the `lights` array with the following:
+
+```
+lights: [{x, y, rotation }, {x, y, rotation }, {x, y, rotation }],
+```
+
+I'm literally garbage at counting but I think that ends up saving you 14 lines of code while only introducing 2 lines of code!
+
+By the way, if you were curious about the stuff happening with rotation, remember that in Foundry, the rotation for lights is set to where 0 or 360 degrees is parallel with the y axis, whereas the direction for templates is set to where 0 or 360 is parallel with the x axis. They are always 90 degrees apart if you intend to set them to the same thing. Instead of subtracting 90, we are adding 270 so that the value is always 270 or greater, matching rotation with direction. However, we want to end up with a value between 0 and 360, so we add `% 360` to the expression. The `%` or modulo or modulus or [Remainder](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder) operator returns a remainder after dividing. This is super handy for all sorts of things. Maybe every 7th cast of a spell gets a bigger area with more flashy colors, so you keep track of a `castCount` variable and whenever `castCount >= 7 && castCount % 7 === 0` you:
+- add 10 to template.radius, light.bright, light.dim, sound.radius
+- set volume to 1 for the normal sound that plays, and set volume to 1 for another sound that's usually silent
+- change colors of a few light sources, and potentially increase light.tintAlpha, light.lightAnimation.intensity, light.lightAnimation.speed
+
+But HOW do you do this type of stuff? Well, we set a lot of constants we didn't end up using, and in the next chapter we will be exploring how to do even MORE with our macros.
+</details>
+
+There you have it! The Template Confirmation Model for macro animations. You're going to have to drag measurement templates around to determine targeting anyway, but now it is easy to do and provides a ton of flavor!
+
+At this point we still have a serious problem: permissions. Even if you give players permission to mess with templates, they can't actually make new light and sound sources. Behind the scenes, the macro code knows which user is calling it, and it will crash and burn when a user tries to do something it isn't allowed to. In the next Interlogue we will briefly demonstrate how to avoid this issue by using `socket`. The catch is that these macros will only work when a GM user is logged in. It's worth going ahead and making the switch now if you plan on setting up a bunch of player macros, and going forward we will be using `socket` instead of a raw `Hooks.call` when triggering animations. But if you are fine making GM only macros for now and don't want to deal with potentially having two separate machines logged into your server and developing a split personality, feel free to continue making animation hook calls directly.
+
+In our next chapter, we will dive into flags and explore ways of making macros that are functional AND pretty. We will be making use of the other constants we set at the beginning of this chapter, and learn how to account for spell slots, meta magic, and other resources.
