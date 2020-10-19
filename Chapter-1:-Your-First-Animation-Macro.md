@@ -1,8 +1,16 @@
-Before we get started, if you are new to writing JavaScript, please make sure you grab a solid editor like [Sublime Text](https://www.sublimetext.com/). It's free and it will make your life a lot easier. Whether it's writing macros or editing the JSON in your Journal Entry, you want to be able to read your code, and the tabbing and, autocompletion, and syntax highlighting included with Sublime should help you do all of this with as few hiccups as possible along the way. Writing code can seem daunting, but just know that even seasoned developers google absolutely everything! There's a wealth of information available at [w3 schools](https://www.w3schools.com/) and [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript), again, totally for free. At different points in this wiki I'll be sure to provide links for further reading on various topics.
+## New to JavaScript? No problem!
+
+I'm here to help you learn enough to become dangerous. As you follow the wiki, I encourage you to expand and digest the collapsed sections like the one below.
+
+<details>
+<summary><b>Documentation links and the importance of a good text editor</b></summary>
+
+Before we get started, please make sure you grab a solid editor like [Sublime Text](https://www.sublimetext.com/). It's free and it will make your life a lot easier. Whether it's writing macros or editing the JSON in your Journal Entry, you want to be able to read your code, and the tabbing and, autocompletion, and syntax highlighting included with Sublime should help you do all of this with as few hiccups as possible along the way. Writing code can seem daunting, but just know that even seasoned developers google absolutely everything! There's a wealth of information available at [w3 schools](https://www.w3schools.com/) and [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript), again, totally for free. At different points in this wiki I'll be sure to provide links for further reading on various topics.
 
 (Also, to use more light Animations, be sure to use v0.7.4 or later of Foundry. If you are on an older version, available lightAnimation types include `chroma` and `pulse`)
+</details>
 
-Let's start by saving two new files, `MyFirstMacro.js` and `MyAnimationConfig.json`.
+### Let's start by saving two new files, `MyFirstMacro.js` and `MyAnimationConfig.json`.
 
 The first thing we are going to mess with is `MyAnimationConfig.json`.
 
@@ -42,8 +50,15 @@ The first thing we are going to mess with is `MyAnimationConfig.json`.
 }
 ```
 
-You'll notice this has pretty much everything we need to create an [AmbientSound](https://foundryvtt.com/api/AmbientSound.html) and an [AmbientLight](https://foundryvtt.com/api/AmbientLight.html). The `t` stands for type, and refers to local or global sound/illumination. You'll pretty much only ever want to be making local sounds and lights, so set that to 'l'. `x` and `y` are, of course, x and y coordinates on the Canvas, but it is worth knowing that in Foundry (and pretty much the entire internet) the y-axis is inverted. (5, 10) is above (5, 15), and (0, 0) is the top left corner of the canvas so you'll practically never need to deal with negative coordinates. Light has a rotation in degrees from 0 to 360, with 0 and 360 directly parallel to the y axis (so facing the bottom of the canvas). the dim and bright fields are 1:1 with what you see in the light creation form, and are measured in grid units, not the actual pixel measurements that determine your coordinates. Radius works similarly. You can set `path` within your sound to be whatever sound you'd like, but if using a server, be sure to include the root of your path (i.e. `https://website.com/path/to/my/root/`) as having urls in your journal breaks everything.
+<details>
+<summary><b>Light Config, Sound Config, and the XY Axis</b></summary>
+You'll notice this has pretty much everything we need to create an [AmbientSound](https://foundryvtt.com/api/AmbientSound.html) and an [AmbientLight](https://foundryvtt.com/api/AmbientLight.html). The `t` stands for type, and refers to local or global sound/illumination. You'll pretty much only ever want to be making local sounds and lights, so set that to 'l'. `x` and `y` are, of course, x and y coordinates on the Canvas, but it is worth knowing that in Foundry (and pretty much the entire internet) the y-axis is inverted. (5, 10) is above (5, 15), and (0, 0) is the top left corner of the canvas so you'll practically never need to deal with negative coordinates. Light has a rotation in degrees from 0 to 360, with 0 and 360 directly parallel to the y axis (so facing the bottom of the canvas). the dim and bright fields are 1:1 with what you see in the light creation form, and are measured in grid units, not the actual pixel measurements that determine your coordinates. Radius works similarly.
+</details>
 
+You can set `path` within your sound to be whatever sound you'd like, but if using a server, be sure to include the root of your path (i.e. `https://website.com/path/to/my/root/`) as having urls in your journal breaks everything. You'll also want to add `"useRootPath": true"` to your sound object.
+
+<details>
+<summary><b>Objects and Arrays: the building blocks of Data Structures</b></summary>
 If you are new to JS, let's take a moment to look at the difference between `{}` and `[]`. These different brackets and braces denote [Objects](https://www.w3schools.com/js/js_object_definition.asp) and [Arrays](https://www.w3schools.com/js/js_arrays.asp). An object is a single variable that holds potentially multiple variables with names. You could have a `diceObj` object that looks like `{sides: 4, color:'blue'}`. You could find the sides by looking at `diceObj.sides` or the color by looking at `diceObj.color`. Arrays are also single variables that can potentially hold multiple values in a given order. A `diceArr` array might look like `[1, 2, 3, 4]`. You can retrieve various values in the array by passing in an index, with the first item being at index 0. `diceArr[0]` would give us 1, `diceArr[1]` would give us 2, etc. But often when doing things in JavaScript you deal with objects inside arrays and arrays inside objects. For instance, a solid way to keep track of dice in JSON might be something like
 ```
 {
@@ -57,6 +72,8 @@ If you are new to JS, let's take a moment to look at the difference between `{}`
    }
 }
 ```
+</details>
+
 By using an array of `lights` and `sounds` we are leaving ourselves room to add more lights and sounds for a given animation, but let's stick with one each for now.
 
 Let's move on to that `MyFirstMacro.js`
@@ -90,7 +107,7 @@ lights: [{
 sounds: [{}]
 });
 ```
-With your token selected, feel free to give them both a click. You now have a drum battle of red vs blue! The `x` and `tintColor` we set on this macro override the base settings we established in our JSON. In fact, we could have overridden every value set in the JSON if we wanted to. This is helpful for when a player has a metamagic feat that widens the radius of a spell, or if when the evil villain casts a healing spell you want it to be a spooky sound with shadowy purple rather than soothing green. The sky's really the limit, not just because you can adjust these settings on the fly, but also because there's no reason a macro should have to do only one thing. Let's make another file and macro, `MyThirdAndFourthMacro.js`, with the following and put it in a third macro. Don't forget to set the type to `scrypt`!
+With your token selected, feel free to give them both a click. You now have a drum battle of red vs blue! The `x` and `tintColor` we set on this macro override the base settings we established in our JSON. In fact, we could have overridden every value set in the JSON if we wanted to. This is helpful for when a player has a metamagic feat that widens the radius of a spell, or if when the evil villain casts a healing spell you want it to be a spooky sound with shadowy purple rather than soothing green. The sky's really the limit, not just because you can adjust these settings on the fly, but also because there's no reason a macro should have to do only one thing. Let's make another file and macro, `MyThirdAndFourthMacro.js`, with the following and put it in a third macro. Don't forget to set the type to `script`!
 ```
 Hooks.call('animateAoe', 'Drums', {
 lights: [{
