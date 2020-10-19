@@ -147,4 +147,27 @@ All are valid, but please get into the habit of always doing the third option. `
 
 </details>
 
+Now we are ready to add a Hook to make this do something.
+
+```
+window.Hooks.once('spellcast', async ({successful}) => {
+  // more empty space, we will be adding more to this hook later
+  
+  let wasDeleted = await areaOfEffect.delete();
+});
+```
+
+<details>
+<summary><b> Let, Once vs On, Namespacing </b></summary>
+
+I don't have much to say about `let` at the moment, but just know that it is [an alternative](https://www.w3schools.com/js/js_let.asp) to `const` when declaring variables. To oversimplify, you want to use `const` when you are making sure the variable cannot be reassigned, and you want to use `let` otherwise. It really didn't make much of a difference which one we used here.
+
+We talked about `Hooks` before. `Hooks.call(nameSpace, optionalArgument1, optionalArgument2)` tells anybody listening for an event on that `nameSpace` to do whatever they need to do, potentially making use of some other arguments passed in. `Hooks.on(nameSpace, function(optionalArgument1, optionalArgument2){})` and `Hooks.once(nameSpace, function(optionalArgument1, optionalArgument2){})` are how you set up listeners to catch the events and handle them. The difference between them is that `Hooks.on` will trigger on every instance of the event, whereas `Hooks.once` happens only the next time the event is triggered. You could think of `Hooks.once` as a single town guard who springs into action whenever the alarm is sounded, only to die valiantly. `Hooks.on` is more like a unit of guards with limitless supply. Every time the alarm is sounded, a guard will go handle it. For most of what we are doing, we will want `Hooks.once`. Otherwise, every time the player clicks the macro we could be doubling the animations or, more likely, running into nasty bugs because the data our hook function relies on no longer exists.
+
+</details>
+
+You should be careful with your namespacing. Our `'spellcast'` namespace is pretty generic, and at risk of colliding with other modules' hooks and such. A safer practice would be to use a namespace like `'myAwesomeStuff.spellcast'` because you know that no other module is going to be listening for something like that or calling something like that. To avoid issues coming from multiple players using these macros, you might consider namespacing things further like `'myAwesomeStuff.merlin.spellcast'`.
+
+
+
 `//TODO: Come back to this and actually get somewhere`
