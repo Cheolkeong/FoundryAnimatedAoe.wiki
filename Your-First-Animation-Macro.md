@@ -1,0 +1,81 @@
+Before we get started, if you are new to writing JavaScript, please make sure you grab a solid editor like [https://www.sublimetext.com/](SublimeText). It's free and it will make your life a lot easier. Whether it's writing macros or editing the JSON in your Journal Entry, you want to be able to read your code, and the tabbing and, autocompletion, and syntax highlighting included with Sublime should help you do all of this with as few hiccups as possible along the way. Writing code can seem daunting, but just know that even seasoned developers google absolutely everything! There's a wealth of information available at https://www.w3schools.com/ and https://developer.mozilla.org/en-US/docs/Web/JavaScript, again, totally for free. At different points in this wiki I'll be sure to provide links for further reading on various topics.
+
+(Also, to use more light Animations, be sure to use v0.7.4 or later of Foundry. If you are on an older version, available lightAnimation types include `chroma` and `pulse`)
+
+Let's start by saving two new files, `MyFirstMacro.js` and `MyAnimationConfig.json`.
+
+The first thing we are going to mess with is `MyAnimationConfig.json`.
+
+```
+{
+   "Drums":{
+      "lights":[
+         {
+            "t":"l",
+            "x":"500",
+            "y":"500",
+            "rotation":360,
+            "dim":15,
+            "bright":15,
+            "angle":"360",
+            "tintColor":"#016ba5",
+            "tintAlpha":0.65,
+            "lightAnimation":{
+               "type":"wave",
+               "speed":10,
+               "intensity":10
+            }
+         }
+      ],
+      "sounds":[
+         {
+            "type":"l",
+            "x":"500",
+            "y":"500",
+            "radius":60,
+            "volume":0.5,
+            "path":"sounds/drums.wav"
+         }
+      ],
+      "totalDuration":5000
+   }
+}
+```
+
+You'll notice this has pretty much everything we need to create an [AmbientSound](https://foundryvtt.com/api/AmbientSound.html) and an [AmbientLight](https://foundryvtt.com/api/AmbientLight.html). The `t` stands for type, and refers to local or global sound/illumination. You'll pretty much only ever want to be making local sounds and lights, so set that to 'l'. `x` and `y` are, of course, x and y coordinates on the Canvas, but it is worth knowing that in Foundry (and pretty much the entire internet) the y-axis is inverted. (5, 10) is above (5, 15), and (0, 0) is the top left corner of the canvas so you'll practically never need to deal with negative coordinates. Light has a rotation in degrees from 0 to 360, with 0 and 360 directly parallel to the y axis (so facing the bottom of the canvas). the dim and bright fields are 1:1 with what you see in the light creation form, and are measured in grid units, not the actual pixel measurements that determine your coordinates. Radius works similarly. You can set `path` within your sound to be whatever sound you'd like, but if using a server, be sure to include the root of your path (i.e. `https://website.com/path/to/my/root/`) as having urls in your journal breaks everything.
+
+If you are new to JS, let's take a moment to look at the difference between `{}` and `[]`. These different brackets and braces denote [Objects](https://www.w3schools.com/js/js_object_definition.asp) and [Arrays](https://www.w3schools.com/js/js_arrays.asp). An object is a single variable that holds potentially multiple variables with names. You could have a `diceObj` object that looks like `{sides: 4, color:'blue'}`. You could find the sides by looking at `diceObj.sides` or the color by looking at `diceObj.color`. Arrays are also single variables that can potentially hold multiple values in a given order. A `diceArr` array might look like `[1, 2, 3, 4]`. You can retrieve various values in the array by passing in an index, with the first item being at index 0. `diceArr[0]` would give us 1, `diceArr[1]` would give us 2, etc. But often when doing things in JavaScript you deal with objects inside arrays and arrays inside objects. For instance, a solid way to keep track of dice in JSON might be something like
+```
+{
+   "d4":{
+      "color":"blue",
+      "sides":[1, 2, 3, 4]
+   },
+   "d6":{
+      "color":"red",
+      "sides":[1, 2, 3, 4, 5, 6]
+   }
+}
+```
+By using an array of `lights` and `sounds` we are leaving ourselves room to add more lights and sounds for a given animation, but let's stick with one each for now.
+
+Let's move on to that `MyFirstMacro.js`
+
+```
+Hooks.call('animateAoe', 'Drums', {
+lights: [{}],
+sounds: [{}]
+});
+```
+
+Short and sweet, right? You've probably noticed a new type of brace, the `()`. [Functions](https://www.w3schools.com/js/js_function_definition.asp) are a special type of object that can make things happen when invoked. Whenever you see a function with `()` immediately after it, that's a function being called! This particular `Hooks` object and its `call` function are already provided for us by Foundry so we don't have to worry about defining them. We will be getting more into Hooks later, but it's essentially an object that handles various events and different things can listen for these events to trigger other function calls. Within the parentheses are the function's arguments. The first, `'animateAoe'` is a [String](https://www.w3schools.com/js/js_strings.asp) noting the name of the event. The AnimateAoe module *listens* for any `'animateAoe'` event and does stuff whenever such an event occurs. The next two arguments are bits of data passed along with the event, and are made available to AnimatedAoe when it does stuff. `'Drums'` is another string which AnimateAoe uses to look up info in the manifest with. You might even call it a `manifestKey`. the object following is is something we will get into later, but for now just know that it tells AnimateAoe to look in the manifest for one light and one sound under the `'Drums'` entry.
+
+With those two files, we are almost ready to go. Open the Journals tab and make a journal entry under the Animate Aoe folder. In the editor, click the `<>` to view it in source code form. The journal compiles to [HTML](https://www.w3schools.com/html/default.asp), but you don't really need to learn anything about HTML to deal with this. Clear out anything that might be in there and copypasta the following:
+
+```
+<p><code>
+
+</code></p>
+```
+
+Before hitting save, copypasta your entire `MyAnimationConfig.json` file into that beautiful empty line. The text in the journal overlay `should look all codey and stuff like this` and then you should be good to go with closing the overlay. Next, go ahead
