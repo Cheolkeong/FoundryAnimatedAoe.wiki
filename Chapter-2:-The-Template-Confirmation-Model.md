@@ -281,6 +281,7 @@ ui.notifications.info(`Drag the Icon to a corner of your token, then SHIFT + Scr
 
 <details>
 <summary><b>Review, Destructuring, Modulo, Teaser</b></summary>
+
 You did it! Your first animation! And you did it by using a lot of different things from JS! You used conditionals, asynchronous functions, null checking, events, and constants. The angle should have been set to 90 for three light objects in your config, and that's also where you could have customized their animations, colors, etc to create a unique layered effect. If you enjoy this concept, I would highly recommend finding a module with more sound assets to pull from or purchase a library of sound assets from somewhere like soniss.com. I've been using [this one](https://sonniss.com/sound-effects/sorcery-magic-sound-effects-library/) but it is a bit pricey. In any case, remember that if you are using a server like Forge you'll want to set `"useRootPath": true` on sound objects using assets with url paths, and adjust the path accordingly.
 
 Now before you move on, it's worth taking a moment to consider learning about [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment). We used up a lot of lines doing the same thing over and over in my sample light config. Before declaring the `stateAnimation` variable, add the following lines of code:
