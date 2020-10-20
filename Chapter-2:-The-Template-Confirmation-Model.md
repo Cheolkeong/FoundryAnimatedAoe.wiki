@@ -43,6 +43,7 @@ const casterToken = getTokenByName(CASTER_NAME);
 ```
 <details>
 <summary><b> Arrow Functions, Arrays, Array Methods </b></summary>
+
 The `()=> {}` thing is called an [arrow function](https://www.w3schools.com/js/js_arrow_function.asp) and it's probably a mess to look at right now. There are a couple ways to declare functions in JS and arrow functions are a great shorthand that saves people from writing `function(){}` 5000 times a day during work hours. Next we have `filter`, who is also frequently grouped with `reduce` and `map` in lesson plans. This holy trinity of array methods are really powerful and are a staple when you need to do anything with arrays. I might do an entire side chapter to help explain these beauties, but for now we just need to know this:
 - array methods can be called at the end of an array, and can be chained off of each other e.g. `myCoolArray.map(()=>{}).filter(()=>{})`
 - functions are variables in JavaScript, and these bad boys take functions as arguments
