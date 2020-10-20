@@ -8,7 +8,7 @@ If you are pretty new to JS, this chapter might get a little hairy. But just tak
 When ready go ahead and drag a spell macro from your character sheet to the macro bar. For my example, I will be using Color Spray. This is going to give us a 1-line script macro with the following: `game.pf2e.rollItemMacro("hdvOUt1mDuJSq7Rm");` Cool! But we need a bit more information before we can get going. Hitting F12 will bring up the console and the developer's tools, which are both super important things for figuring out how to do things. Hopefully you are using either chrome or foundry's own client. In the console go ahead and type `game` and hit enter. Then do the same for `canvas`. These are two of the most important objects in all of foundry, and they hold a LOT of data about the state of your client. You can expand any node you want to by clicking the caret and you can drill down pretty deep into rabbit holes here. if you'd like to narrow the scope of what you are looking at, simply chain the object into its children. So if you wanted to only see the token layer, you could just type `canvas.tokens` in the console. We want to get some information about the token so lets enter `canvas.tokens.objects.children`. If you have multiple tokens out, the array will have an object for each of them, so just expand them until you find one with a matching name. If `x` is the index of your token in the array, `canvas.tokens.objects.children[x].data.name` should match the token name. We want to get the unique ID for the associated actor, so take a look in `canvas.tokens.objects.children[x].actor.data._id`. It's gonna be another string of garbage characters like the spell macro id above. If you've opened the character sheet during this session, you should also see something in `canvas.tokens.objects.children[x].actor.apps`. It should be something like `<some number>: CRBStyleCharacterActorSheetPF2E`. We're going to want that number. We're almost done here, but go ahead and look in `canvas.tokens.objects.children[x].actor._data.data.items`. Depending on how much you've put on this character sheet, this might be a doozy, but we want to find the `_id` of the list of spells that has Color Spray on the character sheet. For my character it was `r8r76MiHPKivI18L` for prepared occult spells. Once you've finished the scavenger hunt, let's plug those values into your macro.
 </details>
 
-```
+```js
 // Color Spray Spell Macro
 
 const CASTER_ID = ''; // The actor Id from above
@@ -32,7 +32,7 @@ I could write about code quality and conventions for a long time, but let's get 
 </details>
 
 ### Add this to your macro following the constants
-```
+```js
 const getTokenByName = (tokenName) => {
 	return canvas.scene.data.tokens.filter((token) => {
 		return token.name === tokenName;
@@ -54,7 +54,7 @@ The `()=> {}` thing is called an [arrow function](https://www.w3schools.com/js/j
 
 Next, let's wrap the compendium macro in an anonymous async IIFE and make a few empty lines since the rest of our work is going to be in there. It should look something like this:
 
-```
+```js
 // Color Spray Spell Macro
 
 const CASTER_ID = '12bucklemyshoe'; // Don't use these values. Use the ones you found earlier 
@@ -88,7 +88,7 @@ const casterToken = getTokenByName(CASTER_NAME);
 
 An [IIFE](https://flaviocopes.com/javascript-iife/#:~:text=An%20Immediately%2Dinvoked%20Function%20Expression%20(IIFE%20for%20friends)%20is,way%20to%20isolate%20variables%20declarations.) (pronounced "iffy") is an Immediately Invoked Function Expression. Sometimes you want to use a function as soon as you define it, so you wrap the definition with `()` to establish it as an expression and follow it with `()` (along with any arguments in the parentheses) to invoke the function within the expression.
 
-```
+```js
 (function callMeRightNow(){
   console.log('OKAY IM CALLING YOU!')
 })()
@@ -100,7 +100,7 @@ Finally, we have the `async` keyword, standing for [asynchronous](https://javasc
 </details>
 
 Add the following code:
-```
+```js
 const areaOfEffect = await MeasuredTemplate.create({
   t: "cone",
   user: game.user._id,
@@ -133,7 +133,8 @@ This is a great example of using `await` for an `async` function. We don't want 
 In our case, this statement is just checking to make sure that neither `control` nor `control.layer` are `null` before passing `control.layer` into the canvas method.
 
 It is worth noting that when using `if` you can do things a number of ways.
-```
+
+```js
 if(true) console.log('Inline if! I got places to be!');
 if(true)
   console.log('I like to deep fry frozen turkeys while shirtless! I also spent my entire 401k on lottery tickets!');
@@ -149,7 +150,7 @@ All are valid, but please get into the habit of always doing the third option. `
 
 Now we are ready to add a Hook to make this do something.
 
-```
+```js
 window.Hooks.once('spellcast', async ({successful}) => {
   // more empty space, we will be adding more to this hook later
   
@@ -170,7 +171,7 @@ You should be careful with your namespacing. Our `'spellcast'` namespace is pret
 
 Now create two more script macros, `Cast` and `Cancel`:
 
-```
+```js
 // Cast Macro
 const controlName = 'token';
 ui.controls.activeControl = controlName;
@@ -180,7 +181,7 @@ if ( control && control.layer ) canvas.getLayer(control.layer).activate();
 Hooks.call('spellcast', {successful: true});
 ```
 
-```
+```js
 // Cancel Macro
 const controlName = 'token';
 ui.controls.activeControl = controlName;
@@ -200,7 +201,7 @@ We just made two macros using the same 4 lines of code, and only one value diffe
 
 Now all that you need to do to make this thing complete is call an animation hook when you successfully cast the spell. I'll get it started for you, with 3 light objects because it's Color Spray and it deserves lots of flashing lights. You'll be on your own for setting up your JSON file and adding any sounds. The macro should look something like this.
 
-```
+```js
 
 // Color Spray Spell Macro
 
@@ -283,7 +284,7 @@ You did it! Your first animation! And you did it by using a lot of different thi
 
 Now before you move on, it's worth taking a moment to consider learning about [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment). We used up a lot of lines doing the same thing over and over in my sample light config. Before declaring the `stateAnimation` variable, add the following lines of code:
 
-```
+```js
 let {x, y, direction} = areaOfEffect.data;
 let rotation = (direction + 270) % 360;
 ```
@@ -292,7 +293,7 @@ This has the effect of reading `areaOfEffect.data` and seeing if it has any valu
 
 You can now replace the `lights` array with the following:
 
-```
+```js
 lights: [{x, y, rotation }, {x, y, rotation }, {x, y, rotation }],
 ```
 
