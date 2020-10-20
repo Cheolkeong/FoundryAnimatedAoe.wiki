@@ -2,36 +2,43 @@ Now that we are using a bunch of macros and setting and reading flags, I think i
 
 All Spellcasters:
 
-Cantrip: If prepared and token is selected - teal
-Spell: If prepared and token is selected and slots remaining - fuschia
-Focus Spell: If token selected and focus points remaining - yellow
-Metamagic: If token selected - blue
-Cast/Cancel: If casting a spell and token not selected - red
+- Cantrip: If prepared and token is selected - teal
+
+- Spell: If prepared and token is selected and slots remaining - fuschia
+
+- Focus Spell: If token selected and focus points remaining - yellow
+
+- Metamagic: If token selected - blue
+
+- Cast/Cancel: If casting a spell and token not selected - red
 
 All Martials:
 
-Weapon Attack: If token selected and weapon equipped - white
+- Weapon Attack: If token selected and weapon equipped - white
 
 Alchemist:
 
-Various bombs: If in stock with token selected - fuschia
-Poison: If in stock with token selected - lime green - use another flag to denote a poisoned applied to a weapon
-Elixirs: If in stock with token selected - lavender
-Quick Alchemy: If infused reagents remaining - cyan - use a flag like metamagic to prevent the next bomb/poison/elixir from consuming a quantity, decrease a flag corresponding to infused reagents.
+- Various bombs: If in stock with token selected - fuschia
+
+- Poison: If in stock with token selected - lime green - use another flag to denote a poisoned applied to a weapon
+
+- Elixirs: If in stock with token selected - lavender
+
+- Quick Alchemy: If infused reagents remaining - cyan - use a flag like metamagic to prevent the next bomb/poison/elixir from consuming a quantity, decrease a flag corresponding to infused reagents.
 
 Barbarian:
 
-Rage feats: If raging and token selected - orange - use a flag to track rounds of rage remaining.
+- Rage feats: If raging and token selected - orange - use a flag to track rounds of rage remaining.
 Concentration actions: add a check to make sure not raging - whatever the normal color for the macro should be.
 
 Cleric:
 
-Heal Spell: Normal spell logic and color, but consider using a flag to track how many actions are being spent on the cast. branching logic in the macro can change it from the single target heal to a big area animation.
+- Heal Spell: Normal spell logic and color, but consider using a flag to track how many actions are being spent on the cast. branching logic in the macro can change it from the single target heal to a big area animation.
 
 Swashbuckler:
 
-Finishers: If selected and panache - purple - use a flag to track panache
+- Finishers: If selected and panache - purple - use a flag to track panache
 
 Ranger:
 
-Hunted Prey Feats: If hunted prey active - leaf green
+- Hunted Prey Feats: If hunted prey active - leaf green
