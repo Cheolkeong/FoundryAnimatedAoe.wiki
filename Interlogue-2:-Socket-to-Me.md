@@ -1,13 +1,13 @@
 So you've got a handle on making these animation macros, and are ready to make them actually work for players. This is actually a pretty simple solution.
 Where you would normally invoke:
 
-```
+```js
 Hooks.call('animateAoe', manifestKey, stateAnimation);
 ```
 
 Instead invoke:
 
-```
+```js
 game.socket.emit('module.animated-aoe', {
       op: 'animate',
       user: game.user.id,
