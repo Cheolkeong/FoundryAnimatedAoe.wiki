@@ -104,7 +104,7 @@ With those two files, we are almost ready to go. Open the Journals tab and make 
 
 Before hitting save, copypasta your entire `MyAnimationConfig.json` file contents into that beautiful empty line. The text in the journal overlay `should look all codey and stuff like this` and then you should be good to go with closing the overlay. Next, go ahead and copy the contents of `MyFirstMacro.js` and open a new macro. You'll want to make sure the `type` is set to `script` with the dropdown. Then paste that bad boy in there and pan to a camera view with (500, 500) in view, i.e. the top left area of your map. For best results, drop a token in the area and have it selected. Be sure you are logged in as a user with GM permissions (our current setup requires this but we will talk through player macros in a later chapter). Now click the macro you just created. You should see pulsing waves of blue light and hear the sound of a loud drum beat for about five seconds, as we set `timerDuration` to 5000 milliseconds.
 
-Next, create another file, `MySecondMacro.js` with the following, and put it in another macro:
+Next, create another file, `MySecondMacro.js` with the following, and put it in another `script` macro:
 ```js
 Hooks.call('animateAoe', 'Drums', {
 lights: [{
