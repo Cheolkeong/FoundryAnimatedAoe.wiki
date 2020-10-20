@@ -10,7 +10,7 @@ In this chapter we will be exploring more things you can do with macros, and it 
 
 I mentioned a neat concept in a tutorial last chapter, and have decided to start there. A caster has some special ability where every seventh time they cast a certain spell, it surges with greater power. For this example we are going to make the spell be Burning Hands, and the empowered effect will be that the spell is 15 degrees wider, and we will emphasize the awesomeness by ramping up the volume, tintAlpha, and animation speed/intensity. We'll only have a single light and sound listed in our manifest JSON, with the light object looking like this. Don't forget to set a super incendiary sound!
 
-```
+```js
 {
     "t": "l",
     "angle": "90",
@@ -26,7 +26,7 @@ I mentioned a neat concept in a tutorial last chapter, and have decided to start
 
 Now in our Macro, you'll do things normally with a couple exceptions. At the beginning of your `async` anonymous function, add
 
-```
+```js
 if(!actor) {
   return;
 }
@@ -44,7 +44,7 @@ actor.data.flags.myCoolStuff = actor.data.flags.myCoolstuff ? actor.data.flags.m
 
 I think we have avoided the `return` [statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return) decently enough, or at least swept it under the rug a bit. It's what causes a function to stop doing stuff, and it's how a function can provide a value to something else. Like this:
 
-```
+```js
 let four = 4;
 let two = Math.sqrt(four); // a Square Root function that will take in a value and RETURN its square root
 ```
@@ -56,7 +56,7 @@ Based on the above, you might have already guessed what `!` does. It returns the
 Finally we have the [ternary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) operator. I've grown to hate it less over the years, but I still think it takes too much getting used to and doesn't read well. Ternary operators are essentially a more powerful shorthand for quick and dirt `if`/`else` statements.
 `return isOdd : 1 ? 2` is essentially the same as
 
-```
+```js
 if(isOdd) {
   return 1;
 } else { 
@@ -69,7 +69,7 @@ So it might seem a bit silly and cryptic at first, but the power of it really co
 
 When we get to our template, we're going to do something a bit different.
 
-```
+```js
 const count = actor.getFlag('world', 'castCount') || 0;
 const empowered = count && count % 7 === 0; 
 const areaOfEffect = await MeasuredTemplate.create({
@@ -87,7 +87,7 @@ const areaOfEffect = await MeasuredTemplate.create({
 ```
 We don't normally have to worry about `angle` in our light objects in these macros, but now we'll need to make sure to override it in case we have an empowered spell. In any case, we already said we wanted to mess with the light object's properties, so it's going to need these values in addition to the normal `x/y/rotation`:
 
-```
+```js
 {
   angle: areaOfEffect.data.angle,
   tintAlpha: empowered ? 1 : 0.65,
@@ -101,7 +101,7 @@ We don't normally have to worry about `angle` in our light objects in these macr
 You'll also want to use a similar ternary to override the volume of your sound.
 Now we are almost done. After the light(s) and sound(s) are successfully deleted within your hook, go ahead and set/increment the castCount flag.
 
-```
+```js
 if(!count) {
   actor.setFlag('world', 'castCount', 1);
 } else {
@@ -117,7 +117,7 @@ Metamagic feats are a staple in Pathfinder, and are a perfect use case for the t
 
 At the top, add a constant for FAMILIAR_NAME. Near the start of our `async` function, after the short circuiting and before the template is made, we are going to read two flags, and adjust our caster token accordingly.
 
-```
+```js
 const widened = !!actor.getFlag('world', 'widenSpellActive');
 let casterToken = actor.getFlag('world', 'familiarConduitActive') ? getTokenByName(CASTER_NAME) : getTokenByName(FAMILIAR_NAME);
 ```
@@ -132,7 +132,7 @@ But how will we set these flags? With more macros of course! You can create 3 se
 
 Magic users can't just cast all their spells all the time. You might not want to force your players to remember to go update their character sheet every time they cast a spell though. Simply add this to your Hook within the `success` block. NOTE: In all likelihood, other systems work a bit differently from PF2E. through console logging and some digging you should be able to do something very similar.
 
-```
+```js
 const firstPrepared = Object.values(actor.items.get(SPELL_LIST_ID).data.data.slots[`slot${SLOT}`].prepared).map((spell, index) => {
   return {id : spell.id, expended : spell.expended, index : index};
 }).filter((spell)=> {
