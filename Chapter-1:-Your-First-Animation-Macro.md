@@ -14,7 +14,7 @@ Before we get started, please make sure you grab a solid editor like [Sublime Te
 
 The first thing we are going to mess with is `MyAnimationConfig.json`.
 
-```
+```json
 {
    "Drums":{
       "lights":[
@@ -60,7 +60,7 @@ You can set `path` within your sound to be whatever sound you'd like, but if usi
 <details>
 <summary><b>Objects and Arrays: the building blocks of Data Structures</b></summary>
 If you are new to JS, let's take a moment to look at the difference between `{}` and `[]`. These different brackets and braces denote [Objects](https://www.w3schools.com/js/js_object_definition.asp) and [Arrays](https://www.w3schools.com/js/js_arrays.asp). An object is a single variable that holds potentially multiple variables with names. You could have a `diceObj` object that looks like `{sides: 4, color:'blue'}`. You could find the sides by looking at `diceObj.sides` or the color by looking at `diceObj.color`. Arrays are also single variables that can potentially hold multiple values in a given order. A `diceArr` array might look like `[1, 2, 3, 4]`. You can retrieve various values in the array by passing in an index, with the first item being at index 0. `diceArr[0]` would give us 1, `diceArr[1]` would give us 2, etc. But often when doing things in JavaScript you deal with objects inside arrays and arrays inside objects. For instance, a solid way to keep track of dice in JSON might be something like
-```
+```json
 {
    "d4":{
       "color":"blue",
@@ -78,7 +78,7 @@ By using an array of `lights` and `sounds` we are leaving ourselves room to add 
 
 Let's move on to that `MyFirstMacro.js`
 
-```
+```js
 Hooks.call('animateAoe', 'Drums', {
 lights: [{}],
 sounds: [{}]
@@ -92,7 +92,7 @@ Short and sweet, right? You've probably noticed a new type of brace, the `()`. [
 
 With those two files, we are almost ready to go. Open the Journals tab and make a journal entry under the Animate Aoe folder. In the editor, click the `<>` to view it in source code form. The journal compiles to [HTML](https://www.w3schools.com/html/default.asp), but you don't really need to learn anything about HTML to deal with this. Clear out anything that might be in there and copypasta the following:
 
-```
+```html
 <p><code>
 
 </code></p>
@@ -101,7 +101,7 @@ With those two files, we are almost ready to go. Open the Journals tab and make 
 Before hitting save, copypasta your entire `MyAnimationConfig.json` file contents into that beautiful empty line. The text in the journal overlay `should look all codey and stuff like this` and then you should be good to go with closing the overlay. Next, go ahead and copy the contents of `MyFirstMacro.js` and open a new macro. You'll want to make sure the `type` is set to `script` with the dropdown. Then paste that bad boy in there and pan to a camera view with (500, 500) in view, i.e. the top left area of your map. For best results, drop a token in the area and have it selected. Be sure you are logged in as a user with GM permissions (our current setup requires this but we will talk through player macros in a later chapter). Now click the macro you just created. You should see pulsing waves of blue light and hear the sound of a loud drum beat for about five seconds, as we set `timerDuration` to 5000 milliseconds.
 
 Next, create another file, `MySecondMacro.js` with the following, and put it in another macro:
-```
+```js
 Hooks.call('animateAoe', 'Drums', {
 lights: [{
 	x: 1500,
@@ -111,7 +111,7 @@ sounds: [{}]
 });
 ```
 With your token selected, feel free to give them both a click. You now have a drum battle of red vs blue! The `x` and `tintColor` we set on this macro override the base settings we established in our JSON. In fact, we could have overridden every value set in the JSON if we wanted to. This is helpful for when a player has a metamagic feat that widens the radius of a spell, or if when the evil villain casts a healing spell you want it to be a spooky sound with shadowy purple rather than soothing green. The sky's really the limit, not just because you can adjust these settings on the fly, but also because there's no reason a macro should have to do only one thing. Let's make another file and macro, `MyThirdAndFourthMacro.js`, with the following and put it in a third macro. Don't forget to set the type to `script`!
-```
+```js
 Hooks.call('animateAoe', 'Drums', {
 lights: [{
 	y: 1500,
