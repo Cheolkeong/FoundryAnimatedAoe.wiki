@@ -135,7 +135,8 @@ const stateAnimation = {
 ```
 
 It's that easy! Oh, and you'll want to be sure that when it's all done you use something like this. You do NOT want to delete templates one at a time.
-```
+
+```js
 let deletedTemplates = await canvas.templates.deleteMany(templateConfigs.map((template) => {
   return template._id;
 }));
