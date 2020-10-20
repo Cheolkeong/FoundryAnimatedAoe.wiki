@@ -137,6 +137,7 @@ Click all the macros once and enjoy! At this point, we might be mesmerized by th
 
 <details>
 <summary><b>Getting Hex Color Codes, JS vs JSON, '' vs ""</b></summary>
+
 Color can be represented a number of different ways, but the way Foundry prefers to handle it in these settings is a Hexcode. This string starts with a `#` and has six _hexadecimal_ digits. You are familiar with decimal digits, 0-9, and have probably heard of binary digits, 0-1. _Hexadecimal_ is a number system where the base is 16, so after 9 you have A, B, C, D, E, F for 10, 11, 12, 13, 14, 15. The syntax of a hex code is really just a 2 digit value for Red, 2 digit value for Green, and 2 digit value for Blue, where the values range from 0 to 255. This is why `'#FF00FF'` gives us a really bright purple. [You can use a [color picker](https://htmlcolorcodes.com/color-picker/) to find valid hex codes to plug in as strings for tintColor. Remember, the macros use *JavaScript*, so your strings can use `''` single quotes and your variable names don't need any quotes around them. However, in JSON, all keys (variable names) need to be wrapped in `""` double quotes and strings should be as well. Double quotes work in JavaScript as well, but it is typically convention to use single quotes in js and you'll be seeing that throughout these tutorials.
 </details>
 
