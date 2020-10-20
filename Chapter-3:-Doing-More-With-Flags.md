@@ -53,7 +53,7 @@ That first part though, the stopping execution, is core to a concept called shor
 
 Based on the above, you might have already guessed what `!` does. It returns the `true` if the thing following it is falsy, and returns `false` if the thing following it is truthy. It's often referred to as `not` because... that's what it is. Fun fact: you can do `!!` and it actually serves a pretty good purpose. While checking truthy/falsy values is fine and all, sometimes you want your code to explicitly return `true` or `false` instead. A `shouldDisplayActor()` function could just return either `null` or the value of one of the actor's special flags, but the function's purpose is to give you `true` or `false` and `!!` makes that a guaranteed outcome.
 
-Finally we have the [ternary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) operator. I've grown to hate it less over the years, but I still think it takes too much getting used to and doesn't read well. Ternary operators are essentially a more powerful shorthand for quick and dirt `if`/`else` statements.
+Finally we have the [ternary](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) operator. I've grown to hate it less over the years, but I still think it takes too much getting used to and doesn't read well. Ternary operators are essentially a more powerful shorthand for quick and dirty `if`/`else` statements.
 `return isOdd : 1 ? 2` is essentially the same as
 
 ```js
